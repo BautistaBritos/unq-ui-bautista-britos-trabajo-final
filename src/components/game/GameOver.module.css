@@ -56,6 +56,32 @@
   letter-spacing: 0.03em;
 }
 
+.greeting {
+  font-size: 1.15rem;
+  color: var(--color-text-muted);
+}
+
+.rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px 18px;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  animation: scale-in 0.4s ease 0.4s both;
+}
+
+.ranked {
+  color: #ffd75e;
+  background-color: rgba(245, 180, 0, 0.12);
+  border-color: rgba(245, 180, 0, 0.45);
+}
+
 .stats {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -139,6 +165,15 @@
   width: 100%;
 }
 
+.secondaryActions {
+  display: flex;
+  gap: 12px;
+}
+
+.secondaryActions > * {
+  flex: 1;
+}
+
 @media (min-width: 640px) {
   .stats {
     grid-template-columns: repeat(3, 1fr);
@@ -150,6 +185,7 @@
 
   .actions {
     flex-direction: row;
+    align-items: center;
     justify-content: center;
     width: auto;
   }

@@ -1,16 +1,19 @@
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { Sparkles, Trophy } from 'lucide-react';
 import { Button } from '../components/ui/Button';
 import { ChainPreview } from '../components/ui/ChainPreview';
+import { PlayerForm } from '../components/start/PlayerForm';
 import { RulesList } from '../components/start/RulesList';
 import styles from './StartScreen.module.css';
 
 const EXAMPLE_CHAIN = ['casa', 'árbol', 'luna'];
 
 interface StartScreenProps {
-  onStart: () => void;
+  playerName: string;
+  onStart: (playerName: string) => void;
+  onShowLeaderboard: () => void;
 }
 
-export const StartScreen = ({ onStart }: StartScreenProps) => (
+export const StartScreen = ({ playerName, onStart, onShowLeaderboard }: StartScreenProps) => (
   <section className={styles.screen} aria-labelledby="start-title">
     <div className={styles.hero}>
       <span className={styles.badge}>
@@ -27,8 +30,10 @@ export const StartScreen = ({ onStart }: StartScreenProps) => (
 
       <ChainPreview words={EXAMPLE_CHAIN} label="Ejemplo de cadena" />
 
-      <Button size="lg" endIcon={<ArrowRight size={24} />} onClick={onStart} className={styles.startButton}>
-        Jugar
+      <PlayerForm initialName={playerName} onSubmit={onStart} />
+
+      <Button variant="secondary" startIcon={<Trophy size={18} />} onClick={onShowLeaderboard}>
+        Ver mejores puntajes
       </Button>
     </div>
 

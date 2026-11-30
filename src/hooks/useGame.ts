@@ -9,7 +9,8 @@ const TICK_MS = 200;
 
 const getSecondsLeft = (deadline: number) => Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
 
-export const useGame = () => {
+// onFinish se llama una sola vez por partida, con la cadena final, cuando el tiempo llega a 0.
+export const useGame = (onFinish: (chain: string[]) => void) => {
   const [status, setStatus] = useState<GameStatus>('ready');
   const [chain, setChain] = useState<string[]>([]);
   const [timeLeft, setTimeLeft] = useState(TURN_SECONDS);
@@ -19,6 +20,12 @@ export const useGame = () => {
   const deadlineRef = useRef(0);
   const isValidatingRef = useRef(false);
   const gameIdRef = useRef(0);
+  const chainRef = useRef<string[]>([]);
+  const onFinishRef = useRef(onFinish);
+
+  useEffect(() => {
+    onFinishRef.current = onFinish;
+  });
 
   // El contador corre desde la primera palabra válida hasta llegar a 0.
   useEffect(() => {
@@ -27,7 +34,11 @@ export const useGame = () => {
     const intervalId = setInterval(() => {
       const secondsLeft = getSecondsLeft(deadlineRef.current);
       setTimeLeft(secondsLeft);
-      if (secondsLeft === 0) setStatus('finished');
+      if (secondsLeft === 0) {
+        clearInterval(intervalId);
+        setStatus('finished');
+        onFinishRef.current(chainRef.current);
+      }
     }, TICK_MS);
 
     return () => clearInterval(intervalId);
@@ -57,7 +68,8 @@ export const useGame = () => {
       }
 
       deadlineRef.current = Date.now() + TURN_SECONDS * 1000;
-      setChain((previous) => [...previous, result.word]);
+      chainRef.current = [...chain, result.word];
+      setChain(chainRef.current);
       setTimeLeft(TURN_SECONDS);
       setStatus('playing');
       return true;
@@ -70,6 +82,7 @@ export const useGame = () => {
   const restart = useCallback(() => {
     gameIdRef.current += 1;
     isValidatingRef.current = false;
+    chainRef.current = [];
     setStatus('ready');
     setChain([]);
     setTimeLeft(TURN_SECONDS);

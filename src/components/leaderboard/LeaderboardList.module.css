@@ -1,0 +1,116 @@
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: clamp(10px, 3vw, 18px);
+  padding: 12px clamp(12px, 3vw, 20px);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  animation: fade-up 0.4s ease both;
+}
+
+.highlighted {
+  background-color: rgba(255, 61, 127, 0.12);
+  border-color: rgba(255, 61, 127, 0.55);
+  box-shadow: 0 0 24px -8px rgba(255, 61, 127, 0.6);
+}
+
+.position {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding-top: 3px;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1;
+  color: var(--color-text-muted);
+  background-color: var(--color-surface-strong);
+  border-radius: 50%;
+}
+
+.gold {
+  color: #1a1200;
+  background: linear-gradient(135deg, #ffe27a, #f5b400);
+  box-shadow: 0 6px 18px -6px rgba(245, 180, 0, 0.8);
+}
+
+.silver {
+  color: #15151f;
+  background: linear-gradient(135deg, #f1f3f8, #a9b0c2);
+}
+
+.bronze {
+  color: #1f1006;
+  background: linear-gradient(135deg, #f3b987, #c26a2d);
+}
+
+.player {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.youBadge {
+  padding: 2px 8px;
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #ffffff;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-pill);
+}
+
+.details {
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.score {
+  display: flex;
+  flex-shrink: 0;
+  align-items: baseline;
+  gap: 4px;
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 6vw, 2.2rem);
+  line-height: 1;
+  color: var(--color-text);
+}
+
+.scoreUnit {
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

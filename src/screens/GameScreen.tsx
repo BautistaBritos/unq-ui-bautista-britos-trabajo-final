@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
 import { Feedback, type FeedbackTone } from '../components/game/Feedback';
 import { GameOver } from '../components/game/GameOver';
@@ -8,21 +9,44 @@ import { WordChain } from '../components/game/WordChain';
 import { WordForm } from '../components/game/WordForm';
 import { Button } from '../components/ui/Button';
 import { Panel } from '../components/ui/Panel';
+import { getChainScore } from '../game/words';
 import { useGame } from '../hooks/useGame';
+import { saveScore, type SavedScore } from '../services/leaderboardStorage';
 import styles from './GameScreen.module.css';
 
 interface GameScreenProps {
+  playerName: string;
   onExit: () => void;
+  onShowLeaderboard: (highlightedId: string | null) => void;
 }
 
-export const GameScreen = ({ onExit }: GameScreenProps) => {
+export const GameScreen = ({ playerName, onExit, onShowLeaderboard }: GameScreenProps) => {
+  const [savedScore, setSavedScore] = useState<SavedScore | null>(null);
+
+  const handleFinish = (finalChain: string[]) => {
+    setSavedScore(saveScore(playerName, getChainScore(finalChain), finalChain.length));
+  };
+
   const { status, chain, score, nextLetter, timeLeft, isValidating, error, submitWord, clearError, restart } =
-    useGame();
+    useGame(handleFinish);
+
+  const handleRestart = () => {
+    setSavedScore(null);
+    restart();
+  };
 
   if (status === 'finished') {
     return (
       <section className={styles.screen} aria-labelledby="game-over-title">
-        <GameOver chain={chain} score={score} onRestart={restart} onExit={onExit} />
+        <GameOver
+          playerName={playerName}
+          chain={chain}
+          score={score}
+          rank={savedScore ? savedScore.rank : undefined}
+          onRestart={handleRestart}
+          onShowLeaderboard={() => onShowLeaderboard(savedScore?.entry.id ?? null)}
+          onExit={onExit}
+        />
       </section>
     );
   }

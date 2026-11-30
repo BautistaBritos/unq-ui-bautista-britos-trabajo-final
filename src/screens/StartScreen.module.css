@@ -52,10 +52,6 @@
   color: var(--color-text-muted);
 }
 
-.startButton {
-  margin-top: 8px;
-}
-
 @keyframes fade-up {
   from {
     opacity: 0;
