@@ -9,7 +9,7 @@ const TICK_MS = 200;
 
 const getSecondsLeft = (deadline: number) => Math.max(0, Math.ceil((deadline - Date.now()) / 1000));
 
-// onFinish se llama una sola vez por partida, con la cadena final, cuando el tiempo llega a 0.
+// Cuando se termina el tiempo, llama a onFinish con la cadena final.
 export const useGame = (onFinish: (chain: string[]) => void) => {
   const [status, setStatus] = useState<GameStatus>('ready');
   const [chain, setChain] = useState<string[]>([]);

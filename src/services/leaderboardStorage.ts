@@ -8,7 +8,7 @@ export interface ScoreEntry {
 
 export interface SavedScore {
   entry: ScoreEntry;
-  /** Puesto en el ranking, o null si no entró en el top. */
+  // null si no entró al ranking.
   rank: number | null;
 }
 
@@ -78,6 +78,6 @@ export const savePlayerName = (name: string) => {
   try {
     localStorage.setItem(PLAYER_NAME_KEY, name);
   } catch {
-    // Si no se puede guardar, solo se pierde el nombre sugerido para la próxima partida.
+    // Si no se puede guardar, la próxima vez el nombre no aparece cargado.
   }
 };

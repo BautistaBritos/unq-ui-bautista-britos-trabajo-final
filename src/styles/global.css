@@ -1,7 +1,22 @@
+@font-face {
+  font-family: 'Outfit';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/Outfit-Variable.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Bebas Neue';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../assets/fonts/BebasNeue-Regular.woff2') format('woff2');
+}
+
 :root {
   /* Paleta */
   --color-bg: #0a0920;
-  --color-bg-elevated: #14123a;
   --color-surface: rgba(255, 255, 255, 0.05);
   --color-surface-strong: rgba(255, 255, 255, 0.09);
   --color-border: rgba(255, 255, 255, 0.12);
@@ -21,13 +36,12 @@
   --gradient-text: linear-gradient(90deg, #ff6fa3 0%, #c084fc 50%, #60a5fa 100%);
 
   /* Tipografías */
-  --font-body: 'Outfit Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
-  --font-display: 'Bebas Neue', 'Outfit Variable', system-ui, sans-serif;
+  --font-body: 'Outfit', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Bebas Neue', 'Outfit', system-ui, sans-serif;
 
   /* Formas y sombras */
   --radius-sm: 10px;
   --radius-md: 16px;
-  --radius-lg: 24px;
   --radius-pill: 999px;
   --shadow-card: 0 20px 50px -20px rgba(0, 0, 0, 0.6);
   --shadow-glow-pink: 0 10px 30px -8px rgba(255, 61, 127, 0.6);

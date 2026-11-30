@@ -12,7 +12,7 @@ interface GameOverProps {
   playerName: string;
   chain: string[];
   score: number;
-  /** Puesto en el ranking: null si no entró, undefined mientras se guarda. */
+  // null si no entró al ranking, undefined mientras se guarda.
   rank: number | null | undefined;
   onRestart: () => void;
   onShowLeaderboard: () => void;
