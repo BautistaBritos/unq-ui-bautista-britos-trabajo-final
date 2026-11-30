@@ -1,5 +1,5 @@
-const COMBINING_MARKS = /[̀-ͯ]/g;
-const N_WITH_TILDE = /ñ/g;
+const COMBINING_MARKS = /[\u0300-\u036f]/g;
+const N_WITH_TILDE = /n\u0303/g;
 const ONLY_LETTERS = /^[a-záéíóúüñ]+$/u;
 
 export const cleanWord = (input: string): string => input.trim().normalize('NFC').toLocaleLowerCase('es');
@@ -18,3 +18,9 @@ export const getWordScore = (word: string): number => Array.from(cleanWord(word)
 
 export const getChainScore = (words: string[]): number =>
   words.reduce((total, word) => total + getWordScore(word), 0);
+
+export const getLongestWord = (words: string[]): string | null =>
+  words.reduce<string | null>(
+    (longest, word) => (longest === null || getWordScore(word) > getWordScore(longest) ? word : longest),
+    null
+  );

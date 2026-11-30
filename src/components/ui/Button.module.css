@@ -10,6 +10,7 @@
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  white-space: nowrap;
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,
@@ -23,7 +24,7 @@
 }
 
 .lg {
-  padding: 20px 56px;
+  padding: 18px clamp(28px, 6vw, 56px);
   font-size: 1.25rem;
 }
 

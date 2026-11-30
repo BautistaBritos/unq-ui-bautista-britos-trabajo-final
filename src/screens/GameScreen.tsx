@@ -1,5 +1,6 @@
-import { ArrowLeft, RotateCcw } from 'lucide-react';
+import { ArrowLeft } from 'lucide-react';
 import { Feedback, type FeedbackTone } from '../components/game/Feedback';
+import { GameOver } from '../components/game/GameOver';
 import { HudCard } from '../components/game/HudCard';
 import { NextLetter } from '../components/game/NextLetter';
 import { Timer } from '../components/game/Timer';
@@ -20,22 +21,8 @@ export const GameScreen = ({ onExit }: GameScreenProps) => {
 
   if (status === 'finished') {
     return (
-      <section className={styles.screen} aria-labelledby="game-title">
-        <Panel className={styles.finished}>
-          <h1 id="game-title" className={styles.finishedTitle}>
-            ¡Se terminó el tiempo!
-          </h1>
-          <p>Palabras encadenadas: {chain.length}</p>
-          <p>Puntaje final: {score}</p>
-          <div className={styles.actions}>
-            <Button startIcon={<RotateCcw size={18} />} onClick={restart}>
-              Jugar de nuevo
-            </Button>
-            <Button variant="secondary" startIcon={<ArrowLeft size={18} />} onClick={onExit}>
-              Volver al inicio
-            </Button>
-          </div>
-        </Panel>
+      <section className={styles.screen} aria-labelledby="game-over-title">
+        <GameOver chain={chain} score={score} onRestart={restart} onExit={onExit} />
       </section>
     );
   }
