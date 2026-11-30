@@ -1,74 +1,75 @@
 .screen {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+  width: 100%;
+  max-width: 48rem;
+  margin: 0 auto;
+  animation: fade-up 0.5s ease both;
 }
 
-.panel {
+.topBar {
   display: flex;
-  flex-direction: column;
-  gap: 18px;
-  width: 100%;
-  max-width: 44rem;
-  padding: 32px 24px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .title {
   font-family: var(--font-display);
-  font-size: 2.6rem;
+  font-size: clamp(2.4rem, 8vw, 3.2rem);
   font-weight: 400;
   line-height: 1;
   letter-spacing: 0.04em;
-  text-align: center;
+  padding-top: 4px;
 }
 
-.stats {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px;
+.hud {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(8px, 2.5vw, 16px);
+}
+
+.score {
+  font-family: var(--font-display);
+  font-size: clamp(2.6rem, 10vw, 4rem);
+  line-height: 1;
+  padding-top: 6px;
+  color: transparent;
+  background: var(--gradient-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: bump 0.4s ease;
+}
+
+.scoreCaption {
+  font-size: 0.9rem;
   color: var(--color-text-muted);
 }
 
-.form {
+.play {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  gap: 16px;
+  padding: clamp(16px, 4vw, 24px);
+}
+
+.finished {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   gap: 12px;
+  padding: 40px 24px;
+  font-size: 1.15rem;
+  text-align: center;
 }
 
-.input {
-  flex: 1;
-  min-width: 0;
-  padding: 12px 18px;
-  font-size: 1.1rem;
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-}
-
-.input:focus {
-  border-color: var(--color-pink);
-  outline: none;
-}
-
-.error {
-  color: var(--color-danger);
-}
-
-.chain {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.word {
-  padding: 6px 12px;
-  text-transform: uppercase;
-  background-color: var(--color-surface-strong);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-sm);
+.finishedTitle {
+  font-family: var(--font-display);
+  font-size: 3rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: 0.04em;
 }
 
 .actions {
@@ -76,4 +77,22 @@
   flex-wrap: wrap;
   justify-content: center;
   gap: 12px;
+  margin-top: 8px;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bump {
+  40% {
+    transform: scale(1.2);
+  }
 }

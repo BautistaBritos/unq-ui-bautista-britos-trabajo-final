@@ -1,0 +1,57 @@
+.feedback {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 12px 18px;
+  font-size: 1.05rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.info {
+  color: var(--color-text-muted);
+  background-color: var(--color-surface);
+}
+
+.loading {
+  color: var(--color-cyan);
+  background-color: rgba(46, 230, 246, 0.08);
+  border-color: rgba(46, 230, 246, 0.25);
+}
+
+.loading .icon {
+  animation: spin 0.9s linear infinite;
+}
+
+.error {
+  color: #ff8a9e;
+  background-color: rgba(255, 77, 109, 0.12);
+  border-color: rgba(255, 77, 109, 0.4);
+  animation: shake 0.4s ease;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes shake {
+  20%,
+  60% {
+    transform: translateX(-6px);
+  }
+  40%,
+  80% {
+    transform: translateX(6px);
+  }
+}
